@@ -1,0 +1,340 @@
+#include<iostream>
+#include<string>
+#include<fstream>
+
+using namespace std;
+
+class Vehicle {
+protected:
+    string name;
+    string number;
+
+public:
+    Vehicle() {
+
+    }
+    Vehicle(string name, string number) {
+        name = name;
+        number = number;
+    } 
+
+    virtual void displayDetails() {
+        cout << "Vehicle Name: " << name << endl;
+        cout << "Vehicle Number: " << number << endl;
+    }
+
+    virtual void saveDetails(fstream& file) {
+        file << name << "\n" << number << "\n";
+    }
+
+    virtual ~Vehicle() {}
+};
+
+class Car : public Vehicle {
+public:
+    Car(string name, string number) : Vehicle(name, number) {}
+
+    void displayDetails() override {
+        cout << "Car Details" << endl;
+        Vehicle::displayDetails();
+    }
+
+    void saveDetails(fstream& file) override {
+        file << "Car" << "\n";
+        Vehicle::saveDetails(file);
+    }
+};
+
+class Bike : public Vehicle {
+public:
+    Bike(string name, string number) : Vehicle(name, number) {}
+
+    void displayDetails() override {
+        cout << "Bike Details" << endl;
+        Vehicle::displayDetails();
+    }
+
+    void saveDetails(fstream& file) override {
+        file << "Bike" << "\n";
+        Vehicle::saveDetails(file);
+    }
+};
+
+class Bus : public Vehicle {
+public:
+    Bus(string name, string number) : Vehicle(name, number) {}
+
+    void displayDetails() override {
+        cout << "Bus Details" << endl;
+        Vehicle::displayDetails();
+    }
+
+    void saveDetails(fstream& file) override {
+        file << "Bus" << "\n";
+        Vehicle::saveDetails(file);
+    }
+};
+
+class Truck : public Vehicle {
+public:
+    Truck(string name, string number) : Vehicle(name, number) {}
+
+    void displayDetails() override {
+        cout << "Truck Details" << endl;
+        Vehicle::displayDetails();
+    }
+
+    void saveDetails(fstream& file) override {
+        file << "Truck" << "\n";
+        Vehicle::saveDetails(file);
+    }
+};
+
+void menu();
+void enter();
+void display();
+void remove();
+void del();
+bool login();
+
+int main() {
+    if (login()) {
+        menu();
+    }
+    return 0;
+}
+
+bool login() {
+    string username, password;
+    cout << "LOGIN" << endl;
+    cout << "Username: "<<endl;;
+    cin >> username;
+    cout << "Password: "<<endl;
+    cin >> password;
+
+    // Perform authentication
+    // Replace this code with your own authentication logic
+    if (username == "admin" && password == "password") {
+        cout << "Login successful!" << endl;
+        return true;
+    }
+    else {
+        cout << "Login failed. Invalid credentials!" << endl;
+        return false;
+    }
+}
+
+void menu() {
+    int choice;
+    cout << "VEHICLES PARKING SYSTEM" << endl;
+    cout << "1. Enter Vehicle" << endl;
+    cout << "2. Display Vehicles" << endl;
+    cout << "3. Remove Vehicle" << endl;
+    cout << "4. Exit" << endl;
+    cout << "Enter Your Choice: "<<endl;
+    cin >> choice;
+
+    switch (choice) {
+    case 1:
+        enter();
+        break;
+    case 2:
+        display();
+        break;
+    case 3:
+        remove();
+        break;
+    case 4:
+        del();
+        break;
+    default:
+        cout << "Invalid choice! Please try again." << endl;
+        menu();
+        break;
+    }
+}
+
+void enter() {
+    int choice;
+    char ch;
+    fstream file;
+    file.open("entry.txt", ios::out | ios::app);
+    if (!file) {
+        cout << "Error opening file!" << endl;
+        return;
+    }
+
+    cout << "VEHICLE ENTRY" << endl;
+    cout << "1. Car" << endl;
+    cout << "2. Bike" << endl;
+    cout << "3. Bus" << endl;
+    cout << "4. Truck" << endl;
+    cin >> choice;
+
+    switch (choice) {
+    case 1: {
+        string name, number;
+        cout << "Enter Car Name: "<<endl;
+        cin >> name;
+        cout << "Enter Car Number: "<<endl;
+        cin >> number;
+
+        Car car(name, number);
+        car.saveDetails(file);
+
+        cout << "New car has been added!" << endl;
+        break;
+    }
+    case 2: {
+        string name, number;
+        cout << "Enter Bike Name: "<<endl;
+        cin >> name;
+        cout << "Enter Bike Number: "<<endl;
+        cin >> number;
+
+        Bike bike(name, number);
+        bike.saveDetails(file);
+
+        cout << "New bike has been added!" << endl;
+        break;
+    }
+    case 3: {
+        string name, number;
+        cout << "Enter Bus Name: "<<endl;
+        cin >> name;
+        cout << "Enter Bus Number: "<<endl;
+        cin >> number;
+
+        Bus bus(name, number);
+        bus.saveDetails(file);
+
+        cout << "New bus has been added!" << endl;
+        break;
+    }
+    case 4: {
+        string name, number;
+        cout << "Enter Truck Name: "<<endl;
+        cin >> name;
+        cout << "Enter Truck Number: "<<endl;
+        cin >> number;
+
+        Truck truck(name, number);
+        truck.saveDetails(file);
+
+        cout << "New truck has been added!" << endl;
+        break;
+    }
+    default:
+        cout << "Invalid choice! Please try again." << endl;
+        break;
+    }
+
+    file.close();
+    cout << "Press any key to continue...";
+    cin.ignore();
+    cin.get();
+    menu();
+}
+
+void display() {
+    fstream file;
+    file.open("entry.txt", ios::in);
+    if (!file) {
+        cout << "Error opening file!" << endl;
+        return;
+    }
+
+    string line;
+    while (getline(file, line)) {
+        if (line == "Car") {
+            string name, number;
+            getline(file, name);
+            getline(file, number);
+            Car car(name, number);
+            car.displayDetails();
+        }
+        else if (line == "Bike") {
+            string name, number;
+            getline(file, name);
+            getline(file, number);
+            Bike bike(name, number);
+            bike.displayDetails();
+        }
+        else if (line == "Bus") {
+            string name, number;
+            getline(file, name);
+            getline(file, number);
+            Bus bus(name, number);
+            bus.displayDetails();
+        }
+        else if (line == "Truck") {
+            string name, number;
+            getline(file, name);
+            getline(file, number);
+            Truck truck(name, number);
+            truck.displayDetails();
+        }
+        cout << endl;
+    }
+
+    file.close();
+    cout << "Press any key to continue...";
+    cin.ignore();
+    cin.get();
+    menu();
+}
+
+void remove() {
+    string number;
+    cout << "Enter Vehicle Number to Remove: ";
+    cin >> number;
+
+    fstream file1, file2;
+    file1.open("entry.txt", ios::in);
+    if (!file1) {
+        cout << "Error opening file!" << endl;
+        return;
+    }
+
+    file2.open("temp.txt", ios::out);
+    if (!file2) {
+        cout << "Error opening file!" << endl;
+        return;
+    }
+
+    string line;
+    bool found = false;
+    while (getline(file1, line)) {
+        if (line == number) {
+            found = true;
+            for (int i = 0; i < 3; i++) {
+                getline(file1, line);  // Skip the next two lines
+            }
+        }
+        else {
+            file2 << line << "\n";
+        }
+    }
+
+    file1.close();
+    file2.close();
+
+    remove("entry.txt");
+    rename("temp.txt", "entry.txt");
+
+    if (found) {
+        cout << "Vehicle removed successfully!" << endl;
+    }
+    else {
+        cout << "Vehicle not found!" << endl;
+    }
+
+    cout << "Press any key to continue...";
+    cin.ignore();
+    cin.get();
+    menu();
+}
+
+void del() {
+    cout << "Exiting the program. Goodbye!" << endl;
+}
